@@ -19,13 +19,12 @@ unzip ziping.zip -d <技能目录>/
 
 ## 仓库内容范围
 
-本仓库只包含 **skill 的规则、参考文档与脚本**，以下内容属保密或隐私资产，**不随仓库分发**：
+本仓库包含：
 
-- `templates/`（案卷、推演单、解读报告模板）——报告模板属保密内容；
-- `golden/`（黄金回归集、反馈登记台账）——含真实用户反馈与生辰信息；
-- 本地案卷（`~/ziping-cases/`）与任何真实案例稿件。
-
-因此 `render_report.py` 等脚本在无 `templates/` 时会跳过模板样式，仅按内置样式渲染；`audit_reading.py --selftest` 在无模板时跳过模板文件检查。需要完整报告流水线时，请在本地把模板放回 `templates/`。
+- `SKILL.md`：skill 入口与总纲；
+- `references/`：判法规则、参考文档与校勘资料；
+- `scripts/`：排盘、解读审计、表达检查、PDF 渲染等工具脚本；
+- `CHANGELOG.md`/`README.md`：版本说明与安装文档。
 
 ## 自检
 
