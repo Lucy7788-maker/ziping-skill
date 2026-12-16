@@ -1,10 +1,24 @@
 # ziping 八字命理 skill
 
-一套「先立规矩、再谈断语」的八字分析体系：161 条规则、142 条禁则、299 条门禁映射，配 215 项机检的审计脚本。每条断语都要能回指盘面，机检不过就不出报告。
+English summary ↓ ・ [中文说明](#中文说明) ・ MIT License
+
+> **ZIPING** — a verifiable BaZi (Chinese Four Pillars astrology) skill for AI agents.
+> Not another "let the LLM improvise your fortune" prompt: **161 rules + 142 prohibitions + 299 gate mappings**, enforced by **215 automated audit checks** and **14 expression checks**. Every claim in a report must trace back to the chart; if the audit fails, no report is produced.
+>
+> - **Rules-first, not vibe-first.** Ten-gods positioning before pattern; evidence chain required for every statement.
+> - **Machine-checkable.** `audit_reading.py`, `check_expression.py`, `rule_coverage.py` catch hallucination, hedging, and template reuse.
+> - **Pure Python stdlib.** No dependencies; runs offline.
+> - **Install:** clone this repo into your agent's skill directory as `ziping/`, then say "算个八字" (or "run a full BaZi report").
+>
+> Repository: `https://github.com/Lucy7788-maker/ziping-skill`
 
 当前版本：v11.61（2026-12-13）
 
 ---
+
+<a id="中文说明"></a>
+
+## 中文说明
 
 ## 解盘方式
 
@@ -118,6 +132,16 @@ python3 <技能目录>/ziping/scripts/render_report.py --case <案卷目录>
 ```
 
 默认同时生成 HTML 和 PDF；只有实际报错（如 Chrome 缺失）才改交付格式。`--no-pdf` 只用于用户明确只要 HTML。
+
+## 参与与反馈
+
+欢迎提 Issue 或发起 Discussion：
+
+- 报错／误判：说明是哪条规则、哪个机检函数、输入了什么样的盘；
+- 规则修订建议：附古籍依据或实盘反例更好；
+- 提交新的 `references/` 条目或脚本改进，直接开 PR。
+
+仓库不含真实案例数据与报告模板（模板属保密内容），请不要在 Issue 里粘贴真实命主的生日与家庭信息。
 
 ## 许可
 
