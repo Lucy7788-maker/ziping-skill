@@ -532,7 +532,7 @@ def main():
     ok, audit_out = _audit_report(case_dir)
     if not ok:
         print("[FATAL] 报告未过 ziping 机检，拒绝渲染。")
-        print("  先按 templates/解读报告.md 改写成 解读_v7.3_七章.md，再跑：")
+        print("  先按报告模板改写成 解读_v7.3_七章.md，再跑：")
         print(f"  python3 {pathlib.Path(__file__).resolve().parent / 'audit_reading.py'} --case {case_dir}")
         print(f"  python3 {pathlib.Path(__file__).resolve().parent / 'check_expression.py'} --case {case_dir}")
         print(audit_out)

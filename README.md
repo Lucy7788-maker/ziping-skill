@@ -17,26 +17,25 @@ unzip ziping.zip -d ~/.trae-cn/skills/
 
 安装后确认 `<技能目录>/ziping/SKILL.md` 存在，并重启宿主应用。旧会话里已加载的 skill 不会自动换。
 
+## 仓库内容范围
+
+本仓库只包含 **skill 的规则、参考文档与脚本**，以下内容属保密或隐私资产，**不随仓库分发**：
+
+- `templates/`（案卷、推演单、解读报告模板）——报告模板属保密内容；
+- `golden/`（黄金回归集、反馈登记台账）——含真实用户反馈与生辰信息；
+- 本地案卷（`~/ziping-cases/`）与任何真实案例稿件。
+
+因此 `render_report.py` 等脚本在无 `templates/` 时会跳过模板样式，仅按内置样式渲染；`audit_reading.py --selftest` 在无模板时跳过模板文件检查。需要完整报告流水线时，请在本地把模板放回 `templates/`。
+
 ## 自检
 
 ```bash
-SKILL=~/.trae-cn/skills/ziping   # 改成你的实际安装目录
-python3 $SKILL/scripts/audit_reading.py --selftest
-python3 $SKILL/scripts/check_expression.py --selftest
+python3 scripts/audit_reading.py --selftest
+python3 scripts/check_expression.py --selftest
+python3 scripts/rule_coverage.py
 ```
 
 两个 selftest 都应 PASS；`rule_coverage.py` 跑一遍确认 JP 0（规则／禁则／映射全接线）。
-
-## 样例案卷（回归基准）
-
-案卷存放在本地 `~/ziping-cases/`（不进本仓库）。案卷分两类：
-
-- **现行口径基准样例**：按 v7.3 七章＋v11.42+ 口径生成，`audit_reading` 0 error、`check_expression` exit 0，双检全绿；跑 `--case` 回归时以它为准。
-- **历史底稿**：生成于 v11.41／v11.42 口径反转前，字数下限（旧 350–480）与流年字段（无独立「可能发生」段）已过期，过不了现行门禁属正常；**不作回归基准**，仅作同盘查档复用底稿。用户要重出时，按现行口径从底稿改写正文，不直接交付旧稿。
-
-`golden/`（黄金回归集清单、反馈登记台账）仅本地保留，**不随本仓库分发**，以避免泄露真实用户反馈与生辰信息；如需跑 `scripts/regression.py`，请在本地自备案卷与 `golden/` 数据。
-
-判法层无硬错（无库属／星类／强弱判错的 error），过期项均为结构与字数口径。
 
 ## 报告模式
 

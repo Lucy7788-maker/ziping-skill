@@ -3697,7 +3697,7 @@ def check_template_no_example(out, path=None):
     p = pathlib.Path(path) if path else (
         pathlib.Path(__file__).resolve().parent.parent / "templates" / "解读报告.md")
     if not p.exists():
-        err(out, "模板", p.name, "模板文件不存在")
+        # 公开仓库不含 templates/（模板属保密内容）；缺文件时跳过本项，不视为错误
         return
     text = p.read_text(encoding="utf-8")
     for m in re.finditer(r"(?:(?:^|\s)例|示例)[：:]\s*([^\n]{8,})", text, re.M):
