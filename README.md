@@ -4,18 +4,18 @@
 
 ## 安装
 
-各 AI agent 读取 skill 的目录不同，常见为 `~/.workbuddy-ai/skills/`、`~/.trae-cn/skills/` 等；请放入实际读取目录，并保证目录名为 `ziping`。
+各 AI agent 读取 skill 的目录不同；把本仓库放入你的 agent 实际读取的 skill 目录，并保证目录名为 `ziping`。
 
 ```bash
-# 方式一：git clone
-git clone https://github.com/Lucy7788-maker/ziping-skill.git ~/.workbuddy-ai/skills/ziping
+# 方式一：git clone（把 <技能目录> 换成你的 agent 实际读取的目录）
+git clone https://github.com/Lucy7788-maker/ziping-skill.git <技能目录>/ziping
 
 # 方式二：从压缩包安装
-rm -rf ~/.workbuddy-ai/skills/ziping
-unzip ziping.zip -d ~/.workbuddy-ai/skills/
+rm -rf <技能目录>/ziping
+unzip ziping.zip -d <技能目录>/
 ```
 
-安装后确认 `<技能目录>/ziping/SKILL.md` 存在，并重启你的 AI agent。旧会话里已加载的 skill 不会自动换。
+安装后确认 `<技能目录>/ziping/SKILL.md` 存在，并重启你的 agent。旧会话里已加载的 skill 不会自动换。
 
 ## 仓库内容范围
 
