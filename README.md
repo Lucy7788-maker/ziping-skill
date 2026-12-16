@@ -4,18 +4,18 @@
 
 ## 安装
 
-Trae 读取的技能目录为 `~/.trae-cn/skills/`；WorkBuddy 等其他环境常见为 `~/.workbuddy-ai/skills/` 或 `~/.workbuddy/skills/`。先清旧版，再放入实际读取的目录（目录名 `ziping`）：
+各 AI agent 读取 skill 的目录不同，常见为 `~/.workbuddy-ai/skills/`、`~/.trae-cn/skills/` 等；请放入实际读取目录，并保证目录名为 `ziping`。
 
 ```bash
-# 方式一：git clone（私有仓库需已登录）
-git clone <仓库地址> ~/.workbuddy-ai/skills/ziping
+# 方式一：git clone
+git clone https://github.com/Lucy7788-maker/ziping-skill.git ~/.workbuddy-ai/skills/ziping
 
 # 方式二：从压缩包安装
-rm -rf ~/.trae-cn/skills/ziping
-unzip ziping.zip -d ~/.trae-cn/skills/
+rm -rf ~/.workbuddy-ai/skills/ziping
+unzip ziping.zip -d ~/.workbuddy-ai/skills/
 ```
 
-安装后确认 `<技能目录>/ziping/SKILL.md` 存在，并重启宿主应用。旧会话里已加载的 skill 不会自动换。
+安装后确认 `<技能目录>/ziping/SKILL.md` 存在，并重启你的 AI agent。旧会话里已加载的 skill 不会自动换。
 
 ## 仓库内容范围
 
@@ -44,7 +44,7 @@ python3 scripts/rule_coverage.py
 用户要 PDF 时，先跑：
 
 ```bash
-python3 ~/.trae-cn/skills/ziping/scripts/render_report.py --case <案卷目录>
+python3 <技能目录>/ziping/scripts/render_report.py --case <案卷目录>
 ```
 
 默认同时生成 HTML 和 PDF；只有实际报错（如 Chrome 缺失）才改交付格式。`--no-pdf` 只用于用户明确只要 HTML。
