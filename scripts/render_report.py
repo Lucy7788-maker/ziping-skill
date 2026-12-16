@@ -17,7 +17,7 @@ Producer: Skia，同一路径。
   产物统一命名（规则 208，v11.55）：交付件固定写 <案卷>/ziping--报告.html 与
   ziping--报告.pdf——不用稿件同名产物；每页带「ziping skill」45° 浅灰对角水印，
   PDF title 元数据设为 ziping--报告（Chrome 从 <title> 写入）。
-  源稿 解读_v7.3_七章.md 不改名（机检按文件名过滤）。
+  源稿不改名（机检按文件名过滤）。
   已有同名交付件会覆盖（原件请自己留档）
 """
 import argparse
@@ -532,7 +532,7 @@ def main():
     ok, audit_out = _audit_report(case_dir)
     if not ok:
         print("[FATAL] 报告未过 ziping 机检，拒绝渲染。")
-        print("  先按报告模板改写成 解读_v7.3_七章.md，再跑：")
+        print("  先按报告模板改写成解读稿，再跑：")
         print(f"  python3 {pathlib.Path(__file__).resolve().parent / 'audit_reading.py'} --case {case_dir}")
         print(f"  python3 {pathlib.Path(__file__).resolve().parent / 'check_expression.py'} --case {case_dir}")
         print(audit_out)
