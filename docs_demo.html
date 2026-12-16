@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<style>
+  body { margin:0; font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif; background:#faf9f7; color:#1f2328; }
+  .card { width:1080px; padding:48px 56px; box-sizing:border-box; }
+  h1 { font-size:28px; margin:0 0 6px; letter-spacing:.5px; }
+  .sub { color:#6b7280; font-size:14px; margin-bottom:28px; }
+  h2 { font-size:15px; color:#9ca3af; font-weight:600; letter-spacing:1px; margin:26px 0 10px; }
+  table { border-collapse:collapse; width:100%; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  th, td { border:1px solid #e5e7eb; padding:8px 10px; font-size:14px; text-align:left; }
+  th { background:#f3f4f6; font-weight:600; width:88px; color:#374151; }
+  .g { font-size:20px; font-weight:700; letter-spacing:3px; }
+  code { background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:12.5px; color:#0f172a; }
+  pre { background:#0f172a; color:#e2e8f0; padding:14px 16px; border-radius:8px; font-size:12.5px; line-height:1.6; overflow:hidden; }
+  pre .ok { color:#86efac; }
+  .tag { display:inline-block; background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; border-radius:999px; padding:2px 10px; font-size:12.5px; margin-right:6px; }
+</style></head>
+<body><div class="card">
+  <h1>ziping 八字命理 skill</h1>
+  <div class="sub">规则 + 禁则 + 机检门禁 —— 每条断语回指盘面，机检不过不出报告</div>
+
+  <h2>排盘（pai_pan.py，示例为系统盘，非真实命主）</h2>
+  <table>
+    <tr><th></th><th>年柱</th><th>月柱</th><th>日柱</th><th>时柱</th></tr>
+    <tr><th>天干</th><td class="g">壬</td><td class="g">戊</td><td class="g">戊</td><td class="g">丁</td></tr>
+    <tr><th>地支</th><td class="g">申</td><td class="g">申</td><td class="g">辰</td><td class="g">巳</td></tr>
+    <tr><th>十神</th><td>偏财</td><td>比肩</td><td>—</td><td>正印</td></tr>
+    <tr><th>藏干</th><td>庚食神·壬偏财·戊比肩</td><td>庚食神·壬偏财·戊比肩</td><td>戊比肩·乙正官·癸正财</td><td>丙偏印·戊比肩·庚食神</td></tr>
+  </table>
+
+  <h2>门禁（双检不过即拒绝交付）</h2>
+  <pre>$ python3 scripts/audit_reading.py --case <案卷目录>
+<span class="ok">0 error · 215 checks passed</span>
+$ python3 scripts/check_expression.py --case <案卷目录>
+<span class="ok">exit 0 · 14 expression checks passed</span>
+$ python3 scripts/rule_coverage.py
+<span class="ok">规则 161 / 禁则 142 / 映射 299 · JP 0</span></pre>
+
+  <h2>规则体系</h2>
+  <div><span class="tag">161 条规则</span><span class="tag">142 条禁则</span><span class="tag">299 条门禁映射</span><span class="tag">215 项审计检查</span><span class="tag">纯 Python 标准库</span></div>
+
+  <div class="sub" style="margin-top:26px">github.com/Lucy7788-maker/ziping-skill · MIT License</div>
+</div></body></html>

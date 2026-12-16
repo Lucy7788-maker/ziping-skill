@@ -14,6 +14,8 @@ English summary ↓ ・ [中文说明](#中文说明) ・ MIT License
 
 当前版本：v11.61（2026-12-13）
 
+![demo](docs/demo-screenshot.png)
+
 ---
 
 <a id="中文说明"></a>
